@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import YapilandirilmisVeri from "@/components/YapilandirilmisVeri";
+import CerezOnayi from "@/components/CerezOnayi";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -61,6 +62,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <YapilandirilmisVeri />
         {children}
+        {/* 2026-11-04: Google ölçümü yalnız onayla; kimlik (NEXT_PUBLIC_GA_ID / _GOOGLE_ADS_ID) yoksa bant da yok */}
+        <CerezOnayi />
       </body>
     </html>
   );
