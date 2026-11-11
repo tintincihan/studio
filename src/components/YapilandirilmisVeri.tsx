@@ -17,7 +17,8 @@
  *                               adları canlıda "Cihan Tintin İnşaat & Mühendislik" olarak doğrulandı.
  * - FAQPage                   → burada değil: ana sayfanın kendisi (src/app/page.tsx) görünen SSS'yle birlikte basar.
  * - areaServed (2026-10-15)   → kart "Hizmet BÖLGESİ": proje/ruhsat Çanakkale'nin tüm ilçeleri (il + 12 ilçe);
- *                               inşaat Çardak–Küçükkuyu kıyı bandı + 30 km — bant metinde/llms.txt'te anlatılır.
+ *                               inşaat (2026-11-11) Merkez + Ayvacık/Ezine/Lapseki/Eceabat/Bayramiç/Çan ve köyleri —
+ *                               metinde/llms.txt'te yerler sayılarak anlatılır.
  */
 const SITE = "https://cihantintin.com";
 
@@ -53,14 +54,14 @@ const firma = {
     addressRegion: "Çanakkale",
     addressCountry: "TR",
   },
-  // Proje/ruhsat il geneli (kullanıcı kararı 2026-10-15); inşaat kıyı bandı ayrımı açıklama metninde
+  // Proje/ruhsat il geneli (kullanıcı kararı 2026-10-15); inşaat bölgesi ayrımı açıklama metninde (2026-11-11)
   areaServed: [
     { "@type": "AdministrativeArea", name: "Çanakkale" },
     ...[
       "Çanakkale Merkez", "Ayvacık", "Bayramiç", "Biga", "Bozcaada", "Çan",
       "Eceabat", "Ezine", "Gelibolu", "Gökçeada", "Lapseki", "Yenice",
     ].map((ad) => ({ "@type": "AdministrativeArea", name: ad })),
-    ...["Dardanos", "Güzelyalı", "Geyikli", "Assos–Behramkale", "Küçükkuyu", "Çardak"].map((ad) => ({
+    ...["Kepez", "Güzelyalı", "Dardanos", "Geyikli", "Dalyan", "Tavaklı", "Assos–Behramkale", "Küçükkuyu", "Babakale", "Çardak"].map((ad) => ({
       "@type": "Place",
       name: ad,
     })),

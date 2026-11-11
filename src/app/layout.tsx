@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Çanakkale İnşaat Firması, Müteahhit, Proje ve Ruhsat | Cihan Tintin İnşaat & Mühendislik",
   description:
     // 2026-10-15: ücret/süre çağrışımı yok (kullanıcı kararı 13.10)
-    "Çanakkale'de inşaat firması ve müteahhit: villa, müstakil ev ve taş ev yapımı, mimari proje ve yapı ruhsatı, kentsel dönüşüm, tadilat. Proje ve ruhsat tüm ilçelerde; inşaat Çardak'tan Küçükkuyu'ya kıyı şeridinde. Vekaletname ile tek muhatap.",
+    "Çanakkale'de inşaat firması ve müteahhit: villa, müstakil ev ve taş ev yapımı, mimari proje ve yapı ruhsatı, kentsel dönüşüm, tadilat. Proje ve ruhsat tüm ilçelerde; inşaat Merkez, Ayvacık, Ezine, Lapseki, Eceabat, Bayramiç ve Çan'da. Vekaletname ile tek muhatap.",
   keywords: [
     "Çanakkale inşaat firması",
     "Çanakkale müteahhit",
