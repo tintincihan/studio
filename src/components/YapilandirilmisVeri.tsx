@@ -66,19 +66,13 @@ const firma = {
       name: ad,
     })),
   ],
-  // Kullanıcı teyidi 2026-09-29 — GBP ve Yandex'teki saatlerle aynı.
+  // Kullanıcı teyidi 2026-12-02 — GBP'deki saatle aynı (Pzt–Cmt 08:00–20:00, Pazar kapalı).
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       opens: "08:00",
-      closes: "18:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "08:00",
-      closes: "13:00",
+      closes: "20:00",
     },
   ],
   description:
