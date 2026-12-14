@@ -53,7 +53,7 @@ export default function Footer() {
 
           {/* İletişim */}
           <div className="lg:col-span-2 lg:hidden xl:block">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">İletişim</h4>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">İletişim</h2>
             <ul className="flex flex-col gap-3">
               <li>
                 <a href="tel:+905326348664" className="text-sm text-white/60 hover:text-white transition-colors flex items-center gap-2">
@@ -95,9 +95,9 @@ export default function Footer() {
           {/* Linkler */}
           {footerLinks.map((col) => (
             <div key={col.heading}>
-              <h4 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-4">
                 {col.heading}
-              </h4>
+              </h2>
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>

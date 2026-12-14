@@ -22,11 +22,18 @@ import { CerezTercihDugmesi } from "@/components/CerezOnayi";
  * arka ucu veya çerez eklendiği anda bu sayfa YANLIŞ olur.
  */
 export const metadata: Metadata = {
-  title: "Gizlilik ve KVKK Aydınlatma Metni | Cihan Tintin İnşaat & Mühendislik",
+  title: "Gizlilik ve KVKK Aydınlatma Metni | Cihan Tintin",
   description:
     "Cihan Tintin İnşaat & Mühendislik olarak kişisel verilerinizi nasıl işlediğimize dair KVKK aydınlatma metni.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/gizlilik" },
+  // 15.12: og:url kök düzenden "/" olarak geliyordu (kanonikle uyuşmuyordu) — Next openGraph'ı birleştirmez, alanlar tam yazılır
+  openGraph: {
+    title: "Gizlilik ve KVKK Aydınlatma Metni | Cihan Tintin",
+    description: "Cihan Tintin İnşaat & Mühendislik olarak kişisel verilerinizi nasıl işlediğimize dair KVKK aydınlatma metni.",
+    url: "https://cihantintin.com/gizlilik", siteName: "Cihan Tintin İnşaat & Mühendislik", locale: "tr_TR", type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cihan Tintin İnşaat & Mühendislik — Çanakkale" }],
+  },
 };
 
 const guncelleme = "4 Kasım 2026";
