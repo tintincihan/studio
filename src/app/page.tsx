@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GOVDE, SSS_LD } from "./govde";
+import KageBaslat from "@/components/KageBaslat";
 
 // Ana sayfa — Abdulzahir/arastirma/kage-deneme/kage_seo.py üretir, yayina_tasi.py taşır; ELLE DÜZENLENMEZ. İçerik sunucu HTML'inde; iframe yok.
 // Firma şeması (GeneralContractor) kök düzende (YapilandirilmisVeri); burada yalnız SSS şeması.
@@ -42,6 +43,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: GOVDE }}
       />
       <script src="/kage-seo/kage-seo.js" defer />
+      <KageBaslat />
     </>
   );
 }

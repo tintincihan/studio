@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   OLCUM_VAR,
   etiketiYukle,
@@ -27,6 +27,24 @@ const sunucuAnlik = () => SUNUCU;
 export default function CerezOnayi() {
   const karar: Karar | null | typeof SUNUCU = useSyncExternalStore(kararAboneOl, kararAnlik, sunucuAnlik);
 
+  // 2026-12-25 S7: telefonda WhatsApp düğmesi "Kabul et"in üstüne biniyordu → kutu açıkken yüksekliği CSS'e yazılır
+  const kutu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = kutu.current;
+    if (!el) return;
+    const kok = document.documentElement;
+    const yaz = () => kok.style.setProperty("--cerez-yukseklik", `${el.offsetHeight}px`);
+    yaz();
+    kok.dataset.cerezAcik = "1";
+    const izle = new ResizeObserver(yaz);
+    izle.observe(el);
+    return () => {
+      izle.disconnect();
+      delete kok.dataset.cerezAcik;
+      kok.style.removeProperty("--cerez-yukseklik");
+    };
+  }, [karar]);
+
   useEffect(() => {
     // ret kararı varken önceki oturumdan kalan Google çerezi olmasın (yenileme sırasında yazılmış olabilir)
     if (OLCUM_VAR && karar === "red") googleCerezleriniSil();
@@ -42,8 +60,14 @@ export default function CerezOnayi() {
       else if (href.startsWith("tel:")) iletisimOlayi("telefon");
       else if (href.startsWith("mailto:")) iletisimOlayi("eposta");
     };
+    // S1: ana sayfadaki form WhatsApp penceresini betikle açar, bağlantı tıklaması oluşmaz → ayrı olay (kage-seo.js)
+    const form = () => iletisimOlayi("form");
     document.addEventListener("click", tikla, true);
-    return () => document.removeEventListener("click", tikla, true);
+    document.addEventListener("ct-iletisim", form);
+    return () => {
+      document.removeEventListener("click", tikla, true);
+      document.removeEventListener("ct-iletisim", form);
+    };
   }, [karar]);
 
   if (!OLCUM_VAR || karar !== null) return null;
@@ -66,6 +90,7 @@ export default function CerezOnayi() {
 
   return (
     <div
+      ref={kutu}
       role="dialog"
       aria-modal="false"
       aria-labelledby="cerez-baslik"

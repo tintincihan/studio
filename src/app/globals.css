@@ -44,3 +44,10 @@ body {
   background: #0096C7;
   color: white;
 }
+
+/* Telefonda çerez kutusu açıkken WhatsApp düğmesi kutunun üstüne çıkar (yüksekliği CerezOnayi.tsx yazar) */
+@media (max-width: 639px) {
+  html[data-cerez-acik] .wa-fab {
+    bottom: calc(var(--cerez-yukseklik, 0px) + 32px);
+  }
+}
