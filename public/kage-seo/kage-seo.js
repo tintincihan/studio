@@ -17,7 +17,7 @@
     secs.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= o && r.bottom > 0) en = Math.max(en, +b.dataset.cam); });
     sec(Math.min(en, ks.length - 1)); }
   addEventListener('scroll', bak, { passive: true, signal: sinyal }); addEventListener('resize', bak, { signal: sinyal });
-  setTimeout(function () { yukle(ks[1]); }, 1500); bak();
+  var ilk = setTimeout(function () { yukle(ks[1]); }, 1500); bak();
   var f = document.getElementById('ilt-form');
   // telefon menüsü: düğme açar/kapar; bağlantıya dokununca, Esc'te ya da dışarı dokununca kapanır
   var nav = kok.querySelector('.nav'), bur = kok.querySelector('.nav-burger');
@@ -45,7 +45,9 @@
     document.dispatchEvent(new CustomEvent('ct-iletisim', { detail: 'form' }));
     window.open('https://wa.me/905326348664?text=' + encodeURIComponent(metin), '_blank', 'noopener');
   });
-  kapat.signal.addEventListener('abort', function () { io.disconnect(); document.documentElement.classList.remove('nav-open'); });
+  kapat.signal.addEventListener('abort', function () { io.disconnect(); clearTimeout(ilk); document.documentElement.classList.remove('nav-open'); });
   }
+  // sayfadan çıkılınca dinleyiciler ve açık menü temizlenir (KageBaslat.tsx çağırır)
+  window.ctKageDurdur = function () { if (kapat) { kapat.abort(); kapat = null; } var k = document.querySelector('.kage-kok'); if (k) k.ctHazir = false; };
   window.ctKageBaslat = baslat; baslat();
 })();

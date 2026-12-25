@@ -5,6 +5,7 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     ctKageBaslat?: () => void;
+    ctKageDurdur?: () => void;
   }
 }
 
@@ -15,14 +16,15 @@ declare global {
  */
 export default function KageBaslat() {
   useEffect(() => {
+    const durdur = () => window.ctKageDurdur?.();
     if (window.ctKageBaslat) {
       window.ctKageBaslat();
-      return;
-    }
-    if (document.readyState !== "complete") return; // ilk yükleme: defer betik kendisi başlar
-    const betik = document.createElement("script");
-    betik.src = "/kage-seo/kage-seo.js";
-    document.body.appendChild(betik);
+    } else if (document.readyState === "complete") {
+      const betik = document.createElement("script");
+      betik.src = "/kage-seo/kage-seo.js";
+      document.body.appendChild(betik);
+    } // else ilk yükleme: defer betik kendisi başlar
+    return durdur;
   }, []);
   return null;
 }
