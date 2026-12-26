@@ -4,7 +4,6 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   OLCUM_VAR,
   etiketiYukle,
-  googleCerezleriniSil,
   iletisimOlayi,
   kararAboneOl,
   kararAnlik,
@@ -46,8 +45,9 @@ export default function CerezOnayi() {
   }, [karar]);
 
   useEffect(() => {
-    // ret kararı varken önceki oturumdan kalan Google çerezi olmasın (yenileme sırasında yazılmış olabilir)
-    if (OLCUM_VAR && karar === "red") googleCerezleriniSil();
+    // Kabul yoksa (ret, sıfırlama, süresi dolmuş; başka sekmede verilmiş olsa da) yüklü etikete bildirilir ve
+    // önceki oturumdan kalan Google çerezleri silinir. Etiket yüklü değilse yalnız çerez temizliğidir.
+    if (OLCUM_VAR && (karar === "red" || karar === null)) rizayiGeriCek();
   }, [karar]);
 
   useEffect(() => {

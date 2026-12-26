@@ -56,13 +56,22 @@ export function kararAnlik(): Karar | null {
   return kararOku() ?? bellekteKarar;
 }
 
-/** Karar değişince (bu sekme: AC_OLAYI · başka sekme: storage) bildirilir. */
+/**
+ * Karar değişince (bu sekme: AC_OLAYI · başka sekme: storage) bildirilir.
+ * 2026-12-27: başka sekmede karar değişince bu sekmenin bellekteki kararı da düşer; yoksa tercih orada
+ * sıfırlandığında (kayıt silinir) kabulü veren sekme eski "kabul"e dönüp ölçmeye devam ediyordu.
+ */
 export function kararAboneOl(bildir: () => void) {
+  const depo = (e: StorageEvent) => {
+    if (e.key !== ANAHTAR && e.key !== null) return; // null = localStorage.clear()
+    bellekteKarar = null;
+    bildir();
+  };
   window.addEventListener(AC_OLAYI, bildir);
-  window.addEventListener("storage", bildir);
+  window.addEventListener("storage", depo);
   return () => {
     window.removeEventListener(AC_OLAYI, bildir);
-    window.removeEventListener("storage", bildir);
+    window.removeEventListener("storage", depo);
   };
 }
 
@@ -91,8 +100,10 @@ export function tercihiSifirla() {
 /**
  * Rıza geri alınınca: önce yüklü etikete "onay yok" denir (yoksa sayfa kapanırken _ga_<kimlik>'i
  * yeniden yazar — 2026-11-04 tarayıcı sınamasında yakalandı), sonra çerezler silinir.
+ * Yüklü etiket "onay yok" hâlinde çerezsiz ping atmayı sürdürebilir → GA'nın kendi kapatma anahtarı da konur.
  */
 export function rizayiGeriCek() {
+  gaKapat(true);
   window.gtag?.("consent", "update", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -100,6 +111,11 @@ export function rizayiGeriCek() {
     ad_personalization: "denied",
   });
   googleCerezleriniSil();
+}
+
+/** Google'ın belgelediği `window["ga-disable-<kimlik>"]` anahtarı: true iken o mülke hiçbir istek gitmez. */
+function gaKapat(kapali: boolean) {
+  if (GA_ID) (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = kapali;
 }
 
 /** _ga, _ga_<kimlik>, _gcl_* çerezlerini her alan adı biçiminde siler (rıza geri alınınca). */
@@ -129,6 +145,7 @@ const ONAY_VAR = {
 /** Onaydan SONRA çağrılır; gtag.js'i bir kez yükler. Zaten yüklüyse (geri alıp yeniden kabul) onayı tazeler. */
 export function etiketiYukle() {
   if (!OLCUM_VAR) return;
+  gaKapat(false);
   if (yuklendi) {
     window.gtag?.("consent", "update", ONAY_VAR);
     return;
@@ -170,8 +187,9 @@ export type IletisimYolu = "whatsapp" | "telefon" | "eposta" | "form";
 /**
  * İletişime geçme = dönüşüm. GA4'te `generate_lead` (önerilen olay) olarak gider;
  * Google Ads'e GA4 "temel olay" içe aktarılarak dönüşüm sayılır.
- * Onay yoksa gtag tanımsızdır → hiçbir şey gönderilmez.
+ * Onay yoksa ya da geri alındıysa (başka sekmede bile) hiçbir şey gönderilmez.
  */
 export function iletisimOlayi(yol: IletisimYolu) {
+  if (kararAnlik() !== "kabul") return;
   window.gtag?.("event", "generate_lead", { iletisim_yolu: yol });
 }
